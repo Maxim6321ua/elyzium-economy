@@ -1,0 +1,43 @@
+# Endstone Economy — налаштування
+
+[database]
+file = "economy.db"
+
+# Три валюти. value — вартість у "залізних" одиницях (для обміну та топу).
+# withdraw_item — який предмет видається при знятті з балансу.
+[currencies.iron]
+name = "Залізо"
+color = "§f"
+value = 1
+withdraw_item = "minecraft:iron_ingot"
+icon = "textures/items/iron_ingot"
+
+[currencies.gold]
+name = "Золото"
+color = "§6"
+value = 10
+withdraw_item = "minecraft:gold_ingot"
+icon = "textures/items/gold_ingot"
+
+[currencies.diamond]
+name = "Діаманти"
+color = "§b"
+value = 100
+withdraw_item = "minecraft:diamond"
+icon = "textures/items/diamond"
+
+# Які предмети можна внести на баланс: "id предмета" = ["валюта", скільки одиниць дає 1 предмет]
+[deposit]
+"minecraft:iron_ingot" = ["iron", 1]
+"minecraft:iron_block" = ["iron", 9]
+"minecraft:gold_ingot" = ["gold", 1]
+"minecraft:gold_block" = ["gold", 9]
+"minecraft:diamond" = ["diamond", 1]
+"minecraft:diamond_block" = ["diamond", 9]
+
+[death]
+# Яку частину кожного балансу гравець втрачає при смерті (відсотки, 0 = нічого)
+loss_percent = 10
+
+[messages]
+prefix = "§8[§6Банк§8]§r "
