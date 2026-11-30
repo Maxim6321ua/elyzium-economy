@@ -1,0 +1,56 @@
+# Економіка — Elyzium
+
+[English](README.md) · **Українська**
+
+Три валюти (залізо, золото, діаманти): внесення, зняття, обмін, перекази й топ.
+
+## Можливості
+- Меню банку
+- /pay, /baltop, адмінська /eco
+- Втрата відсотка балансу при смерті
+- API: balances(), credit(), debit(), fmt()
+
+## Встановлення
+1. Відкрийте **Releases** праворуч і завантажте **`endstone_economy-1.0.0-py3-none-any.whl`** з останнього релізу.
+2. Скопіюйте файл `.whl` у папку `plugins/` вашого сервера [Endstone](https://github.com/EndstoneMC/endstone).
+3. Перезапустіть сервер. У консолі має з’явитися `Enabling economy`.
+
+**Вимоги:** Endstone 0.11 або новіший, Bedrock Dedicated Server 1.26.60+, Python 3.10+.
+
+### Інші плагіни Elyzium
+- Інші плагіни не потрібні.
+
+## Команди
+| Команда | Що робить | Використання |
+|---|---|---|
+| `/balance` | Показати баланс (скорочення: /bal, /money) | `/balance`<br>`/balance <player: str>` |
+| `/pay` | Переказати валюту гравцю | `/pay <player: str> <currency: str> <amount: int>` |
+| `/baltop` | Топ найбагатших | `/baltop`<br>`/baltop <currency: str>` |
+| `/bank` | Банк: внести, зняти, обміняти, переказати | `/bank` |
+| `/eco` | Керування балансами | `/eco <action: str> <player: str> <currency: str> <amount: int>` |
+
+## Дозволи
+| Дозвіл | Що дає | За замовчуванням |
+|---|---|---|
+| `economy.use` | Користування банком і валютою | усі |
+| `economy.admin` | Видача, зняття і встановлення балансів | ніхто (видати окремо) |
+
+Дозволи видаються будь-яким плагіном дозволів (на Elyzium — [elyzium-ranks](https://github.com/Maxim6321ua/elyzium-ranks), `/rank`).
+
+## Налаштування
+Стандартний конфіг — `src/endstone_economy/config.toml`; під час першого запуску він копіюється в `plugins/economy/config.toml` у папці сервера (правити там, потім перезапуск). Розділи/опції верхнього рівня: `database`, `currencies`, `deposit`, `death`, `messages`.
+
+## Мови
+Усі тексти — ключі `ely.*`: гравець з українською мовою гри бачить українську, решта — англійську. Серверні тексти беруться з `lang.json`, вшитого у wheel. Форми й перекладні повідомлення чату перекладає клієнт, тож встановіть пак ресурсів **Elyzium Texts** з [elyzium-i18n](https://github.com/Maxim6321ua/elyzium-i18n) (без нього гравці бачитимуть сирі ключі на кшталт `ely.arena.title`).
+
+## Примітки
+Основа для магазинів, арени, аукціону, шахти й територій.
+
+## Збірка з вихідників
+```bash
+pip install build
+python -m build --wheel   # wheel з’явиться в dist/
+```
+
+---
+Приватний репозиторій Timoxa Craft Studio (TCS). Частина набору плагінів Elyzium Network.
